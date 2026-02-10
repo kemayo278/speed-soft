@@ -1,0 +1,6 @@
+/* Masque les éléments avec cette classe pendant l'impression */
+@media print {
+    .print-hidden {
+        display: none;
+    }
+}

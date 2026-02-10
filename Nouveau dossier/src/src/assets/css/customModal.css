@@ -1,0 +1,113 @@
+/* Modal container styling */
+.custom-modal {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%); /* Center the modal */
+    background-color: white;
+    padding: 20px;
+    width: 500px;
+    max-width: 90%; /* Responsive width */
+    border-radius: 10px; /* Rounded corners */
+    z-index: 1050; /* Ensure it appears above the overlay */
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.3); /* Shadow for depth */
+    opacity: 0; /* Initially invisible */
+    animation: modalFadeIn 0.3s forwards; /* Animation for fade in */
+  }
+
+  .custom-modal-body .p-line{
+    font-size: 20px;
+    line-height: 2;
+  }
+
+  .custom-modal-header,
+  .custom-modal-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 0;
+  }
+  
+  .custom-modal-header {
+    border-bottom: 1px solid #e5e5e5;
+  }
+  
+  .custom-modal-footer {
+    border-top: 1px solid #e5e5e5;
+    text-align: right;
+  }
+  
+  .custom-modal-body {
+    padding: 10px 0;
+  }
+  
+  .custom-modal-close {
+    background: transparent;
+    border: none;
+    font-size: 1.5rem;
+    cursor: pointer;
+  }
+  
+  /* Overlay background */
+  .custom-modal-overlay {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5); /* Semi-transparent overlay */
+    z-index: 1040; /* Below the modal */
+    opacity: 0; /* Initially invisible */
+    animation: modalFadeIn 0.3s forwards; /* Fade-in animation */
+  }
+  
+  /* Hiding the modal with fade-out animation */
+  .custom-modal.hide {
+    animation: modalFadeOut 0.3s forwards; /* Fade out animation */
+  }
+  
+  .custom-modal-overlay.hide {
+    animation: modalFadeOut 0.3s forwards; /* Fade out animation for overlay */
+  }
+  
+  /* Fade-in keyframe animation */
+  @keyframes modalFadeIn {
+    from {
+      opacity: 0;
+      transform: translate(-50%, -60%); /* Slightly higher for the animation effect */
+    }
+    to {
+      opacity: 1;
+      transform: translate(-50%, -50%); /* Centered after fade-in */
+    }
+  }
+  
+  /* Fade-out keyframe animation */
+  @keyframes modalFadeOut {
+    from {
+      opacity: 1;
+      transform: translate(-50%, -50%);
+    }
+    to {
+      opacity: 0;
+      transform: translate(-50%, -40%); /* Slightly move up during fade out */
+    }
+  }
+  
+  /* Custom button styling */
+  .custom-modal .modal-header button.close {
+    background: none;
+    border: none;
+    font-size: 1.5rem;
+    position: absolute;
+    right: 20px;
+    top: 20px;
+    cursor: pointer;
+  }
+  
+  /* Styling the modal content */
+  .custom-modal .modal-content {
+    padding: 20px;
+    text-align: center;
+  }
+  
